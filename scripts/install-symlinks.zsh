@@ -2,9 +2,9 @@ basedir="$(dirname $(dirname $0))"
 source "$basedir/home/zsh/utils.zsh"
 
 create-symlink() {
-  target=$1
-  link=$2
-  issudo=$3
+  local target=$1
+  local link=$2
+  local issudo=$3
 
   if [[ -e $link ]]
   then
@@ -26,20 +26,22 @@ create-symlink() {
   fi
 }
 
-for f in home/*
-do
-  link="$HOME/.${f##*/}"
-  target="$(cd $(dirname $f) && pwd)/$(basename $f)"
-  create-symlink $target $link
-done
+create-symlinks-in-dir() {
+  local dir=$1
+  local prefix=$2
+
+  for f in $dir/*
+  do
+    local link="$prefix${f##*/}"
+    local target="$(cd $(dirname $f) && pwd)/$(basename $f)"
+    create-symlink $target $link
+  done
+}
+
+create-symlinks-in-dir "$basedir/home" "$HOME/."
 
 mkdir -p $HOME/.config
-for f in config/*
-do
-  link="$HOME/.config/${f##*/}"
-  target="$(cd $(dirname $f) && pwd)/$(basename $f)"
-  create-symlink $target $link
-done
+create-symlinks-in-dir "$basedir/config" "$HOME/.config/"
 
 create-symlink "$(pwd)/home-scripts" "$HOME/scripts"
 

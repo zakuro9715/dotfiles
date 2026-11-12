@@ -34,6 +34,12 @@ create-symlinks-in-dir() {
   do
     local link="$prefix${f##*/}"
     local target="$(cd $(dirname $f) && pwd)/$(basename $f)"
+    if [[ -f "$target/.partial" ]]
+    then
+      create-symlinks-in-dir "$target" "$link/"
+      continue
+    fi
+
     create-symlink $target $link
   done
 }

@@ -68,6 +68,7 @@
 [alias]
   # !git zsh commmand
   zsh = !zsh -c 'source ~/.zsh/git.zsh && $@' git
+  default-branch = !zsh -c 'source ~/.zsh/git.zsh && git-default-branch'
 
   # shortened format commands
   a      = add

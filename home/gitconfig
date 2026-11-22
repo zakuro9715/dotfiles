@@ -70,6 +70,10 @@
   zsh = !zsh -c 'source ~/.zsh/git.zsh && $@' git
   default-branch = !zsh -c 'source ~/.zsh/git.zsh && git-default-branch'
 
+  # gh
+  issue     = !gh issue
+  cob-issue = !gh issue develop -c
+
   # shortened format commands
   a      = add
   ad     = add .

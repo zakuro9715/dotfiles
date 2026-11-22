@@ -95,7 +95,7 @@ git-wt-dir() {
 }
 
 git-wt-exists() {
-  git worktree list | grep -Fq "$dir"
+  git worktree list | grep -Fq "$1"
 }
 
 git-wt-add() {
@@ -117,8 +117,8 @@ git-wt-delete() {
 gitr() {
   branch="$1"
   dir="$(git-wt-dir $1)"
-  git-wt-exists "$dir" || git-wt-add "$branch"
-  cd $dir
+  git-wt-exists "$branch" || git-wt-add "$branch"
+  cd "$dir"
 }
 
 gitrd() {

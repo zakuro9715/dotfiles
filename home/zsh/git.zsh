@@ -101,7 +101,7 @@ git-wt-exists() {
 git-wt-add() {
   branch="$1"
   dir="$(git-wt-dir $branch)"
-  git worktree add "$dir" "$branch"
+  git worktree add "$dir"
 }
 
 git-wt-delete() {

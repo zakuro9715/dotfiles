@@ -98,13 +98,6 @@ git-wt-exists() {
   git worktree list | grep -Fq "$dir"
 }
 
-gitr() {
-  branch="$1"
-  dir="$(git-wt-dir $1)"
-  git-wt-exists "$dir" || git-wt-add "$branch"
-  cd $dir
-}
-
 git-wt-add() {
   branch="$1"
   dir="$(git-wt-dir $branch)"
@@ -119,4 +112,21 @@ git-wt-delete() {
   fi
   git worktree remove "$branch" || return 1
   git branch -D "$branch" || return 1
+}
+
+gitr() {
+  branch="$1"
+  dir="$(git-wt-dir $1)"
+  git-wt-exists "$dir" || git-wt-add "$branch"
+  cd $dir
+}
+
+gitrd() {
+  branch="$1"
+  if [ -z "$branch" ]
+  then
+    branch="$(git branch --show-current)"
+  fi
+  cd "$(git-root)"
+  git-wt-delete $branch
 }

@@ -66,23 +66,17 @@
   rejected = 204
 
 [alias]
-# utils
-  default-branch = !zsh -c 'source ~/.zsh/git.zsh && git-default-branch'
   # !git zsh commmand
   zsh = !zsh -c 'source ~/.zsh/git.zsh && $@' git
 
-# shortened format commands
+  # shortened format commands
   a      = add
   ad     = add .
   ap     = add -p
   ba     = branch
   bad    = branch -D
   bam    = branch -m
-  back      = soft-back
-  soft-back = reset --soft HEAD~
-  hard-back = reset --hard HEAD~
   c      = commit -v
-  cc     = commit -v -m
   ca     = commit --amend -v
   cam    = commit --amend -m
   cac    = commit --amend --no-edit -v

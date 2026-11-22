@@ -56,3 +56,6 @@ alias skilld="pnpx skilld"
 alias skills="pnpx skillds"
 alias skd="skilld"
 alias sks="skills"
+
+alias cop="copilot"
+alias cop-usage="gh api copilot_internal/user | jq .quota_snapshots.premium_interactions"

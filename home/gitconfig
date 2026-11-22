@@ -147,7 +147,7 @@
   recc   = -c core.editor=true rebase --continue
   res    = rebase --skip
   rem    = !git zsh git rebase "$(git default-branch)"
-  root   = rev-parse --show-toplevel
+  root   = !git zsh git-root
   s      = status .
   sall   = status
   sa     = !git zsh git-pretty-stash push

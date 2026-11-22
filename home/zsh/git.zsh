@@ -28,6 +28,10 @@ git-pretty-graph-log() {
     --pretty="tformat:%x09$pretty_log_format_base" | less -R
 }
 
+git-root() {
+  dirname "$(git rev-parse  --git-common-dir)"
+}
+
 git-clear() {
   remote="$1"
   if [[ "$remote" == "all" ]]

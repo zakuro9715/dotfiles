@@ -102,7 +102,7 @@
   exists = rev-parse --verify -q
   install-hooks = !git zsh git-install-hooks
   l      = !git zsh git-pretty-log
-  lg     = !git zsh git-pretty-graph-log
+  lg     = !git zsh git-pretty-log --graph
   me     = merge
   mea    = merge --abort
   mec    = merge --continue

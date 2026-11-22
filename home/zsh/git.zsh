@@ -22,12 +22,6 @@ git-pretty-log() {
     --pretty="tformat:$pretty_log_format_base" | less -R
 }
 
-git-pretty-graph-log() {
-  git -c color.ui="always" log \
-    --date='format:%m/%d' --graph \
-    --pretty="tformat:%x09$pretty_log_format_base" | less -R
-}
-
 git-root() {
   dirname "$(git rev-parse  --git-common-dir)"
 }

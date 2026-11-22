@@ -132,7 +132,9 @@ execute 'set spellfile=' . printf('%s/%s.utf-8.add', expand('~/.vim/spell'), &sp
 call dein#add('voldikss/vim-translator')
 let g:translator_target_lang = 'ja'
 command! Trans TranslateW
-
+" git
+call dein#add('airblade/vim-gitgutter')
+set signcolumn=yes
 call dein#end()
 
 filetype plugin indent on

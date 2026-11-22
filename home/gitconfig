@@ -158,13 +158,12 @@
   sas    = !git zsh git-pretty-stash show
   sasd   = !git zsh git-pretty-stash show -p
   sync   = !git plus && git psof
-  wt     = worktree
-  wl     = worktree list
-  wd     = worktree remove
-  wbd    = "!f() { git wd "$1" && git bad "$1"; }; f"
-  wa     = !git zsh git-worktree-add
-  wb     = !git zsh git-worktree-with-branch
-  wt-dir = !git zsh git-worktree-dir
+  tl     = worktree list
+  t      = worktree
+  tp     = worktree prune
+  ta     = !git zsh git-wt-add
+  td     = !git zsh git-wt-delete
+  tdir   = !git zsh git-wt-dir
 
 [push]
   default = current

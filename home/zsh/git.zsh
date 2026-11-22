@@ -146,27 +146,33 @@ git-pretty-stash() {
   esac
 }
 
-_git-worktree-add-check-branch() {
-  branch="$1"
-  if [ -z "$branch" ]
-  then
-    echo "Branch name is required" 1>&2
-    return 1
-  fi
-}
-
-git-worktree-dir() {
+git-wt-dir() {
   echo "$(git root)/.worktrees/$1"
 }
 
-git-worktree-add() {
-  branch="$1"
-  _git-worktree-add-check-branch "$branch" || return 1
-  git worktree add "$(git-worktree-dir $branch)" "$branch"
+git-wt-exists() {
+  git worktree list | grep -Fq "$dir"
 }
 
-git-worktree-with-branch() {
+gitr() {
   branch="$1"
-  _git-worktree-add-check-branch "$branch" || return 1
-  git worktree add -b "$branch" "$(git-worktree-dir $branch)"
+  dir="$(git-wt-dir $1)"
+  git-wt-exists "$dir" || git-wt-add "$branch"
+  cd $dir
+}
+
+git-wt-add() {
+  branch="$1"
+  dir="$(git-wt-dir $branch)"
+  git worktree add "$dir" "$branch"
+}
+
+git-wt-delete() {
+  branch="$1"
+  if [ -z "$branch" ]
+  then
+    branch="$(git branch --show-current)"
+  fi
+  git worktree remove "$branch" || return 1
+  git branch -D "$branch" || return 1
 }

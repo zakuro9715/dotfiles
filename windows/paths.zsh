@@ -8,7 +8,6 @@ terminalSettingsPath() {
 terminalSettingsBackupPath() {
   echo "$basedir/settings/windows_terminal.json"
 }
-
 vscode="$appdata/Roaming/Code/User"
 vscodeSettingsPath() {
   echo $vscode/settings.json

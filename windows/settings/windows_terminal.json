@@ -1,14 +1,14 @@
 {
     "$help": "https://aka.ms/terminal-documentation",
     "$schema": "https://aka.ms/terminal-profiles-schema",
-    "actions": 
+    "actions":
     [
         {
             "command": "toggleFocusMode",
             "id": "User.toggleFocusMode"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "splitPane",
                 "split": "auto",
@@ -25,14 +25,14 @@
             "id": "User.paste"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "prevTab"
             },
             "id": "User.prevTab.0"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "copy",
                 "singleLine": false
@@ -40,7 +40,7 @@
             "id": "User.copy.644BA8F2"
         },
         {
-            "command": 
+            "command":
             {
                 "action": "nextTab"
             },
@@ -49,9 +49,13 @@
     ],
     "copyFormatting": "none",
     "copyOnSelect": false,
-    "defaultProfile": "{6bddcef8-3d1f-40ab-be92-a14ec9ac2d98}",
-    "keybindings": 
+    "defaultProfile": "{67cdb0ac-00fe-50f3-8c80-00abacbbf660}",
+    "keybindings":
     [
+        {
+            "id": "User.find",
+            "keys": "ctrl+shift+f"
+        },
         {
             "id": "User.toggleFocusMode",
             "keys": "ctrl+f"
@@ -59,10 +63,6 @@
         {
             "id": "User.nextTab.0",
             "keys": "alt+right"
-        },
-        {
-            "id": "User.find",
-            "keys": "ctrl+shift+f"
         },
         {
             "id": "User.splitPane.A6751878",
@@ -73,12 +73,16 @@
             "keys": "alt+left"
         },
         {
-            "id": null,
-            "keys": "ctrl+tab"
-        },
-        {
             "id": "User.copy.644BA8F2",
             "keys": "ctrl+c"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+tab"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+tab"
         },
         {
             "id": null,
@@ -86,24 +90,24 @@
         }
     ],
     "launchMode": "default",
-    "newTabMenu": 
+    "newTabMenu":
     [
         {
             "type": "remainingProfiles"
         }
     ],
-    "profiles": 
+    "profiles":
     {
-        "defaults": 
+        "defaults":
         {
-            "font": 
+            "font":
             {
                 "face": "Source Code Pro",
                 "size": 14,
                 "weight": "normal"
             }
         },
-        "list": 
+        "list":
         [
             {
                 "guid": "{61c54bbd-c2c6-5271-96e7-009a87ff44bf}",
@@ -117,14 +121,14 @@
             },
             {
                 "commandline": "wsl -d ubuntu-22.04 zsh",
-                "font": 
+                "font":
                 {
                     "size": 12
                 },
-                "startingDirectory": "~",
                 "guid": "{6bddcef8-3d1f-40ab-be92-a14ec9ac2d98}",
                 "hidden": false,
-                "name": "Ubuntu 22.04"
+                "name": "Ubuntu 22.04",
+                "startingDirectory": "~"
             },
             {
                 "guid": "{b453ae62-4e3d-5e58-b989-0a998ec441b8}",
@@ -151,15 +155,40 @@
                 "source": "Windows.Terminal.VisualStudio"
             },
             {
-                "guid": "{4ff56d04-d9cf-57ea-bae2-ad396374e7e3}",
+                "guid": "{2f736aed-5148-5e1e-99ae-fcddb64b57ae}",
                 "hidden": false,
-                "name": "Ubuntu 22.04.5 LTS",
-                "source": "CanonicalGroupLimited.Ubuntu22.04LTS_79rhkp1fndgsc"
+                "name": "NixOS",
+                "source": "Microsoft.WSL"
+            },
+            {
+                "colorScheme": "Campbell",
+                "commandline": "wsl -d ubuntu-26.04 zsh",
+                "font":
+                {
+                    "size": 12
+                },
+                "guid": "{67cdb0ac-00fe-50f3-8c80-00abacbbf660}",
+                "hidden": false,
+                "name": "Ubuntu-26.04",
+                "source": "Microsoft.WSL",
+                "startingDirectory": "~"
+            },
+            {
+                "guid": "{a774525a-043d-58fa-8819-e03461ff7eb1}",
+                "hidden": false,
+                "name": "Developer Command Prompt for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
+            },
+            {
+                "guid": "{31bc97a3-5982-5c79-be9a-2b2a81980783}",
+                "hidden": false,
+                "name": "Developer PowerShell for VS 18",
+                "source": "Windows.Terminal.VisualStudio"
             }
         ]
     },
     "rendering.graphicsAPI": "direct2d",
-    "schemes": 
+    "schemes":
     [
         {
             "background": "#300A24",

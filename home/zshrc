@@ -29,16 +29,6 @@ then
 fi
 
 
-# host-specific configuration
-# ===========================
-
-host_specific_file="$HOME/.zsh/$(hostname).zsh"
-if [[ -f "$host_specific_file" ]]
-then
-  source "$host_specific_file"
-fi
-
-
 # Secret configuration(Password, Authtoken, etc...)
 # =================================================
 secret_file="$HOME/.zsh/secret.zsh"

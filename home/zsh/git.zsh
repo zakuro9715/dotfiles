@@ -19,7 +19,7 @@ pretty_log_format_base="${yellow}%h ${green}%cd ${blue}%<(10,trunc)%aN %Creset%<
 git-pretty-log() {
   git -c color.ui="always" log \
     --date='format:%m/%d' \
-    --pretty="tformat:$pretty_log_format_base" | less -R
+    --pretty="tformat:$pretty_log_format_base"
 }
 
 git-root() {

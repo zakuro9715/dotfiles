@@ -51,17 +51,12 @@ write-repo-history() {
   sed -i '/^$/d' "$REPO_HISTORY"
 }
 
-cd-set-title-tmux() {
+cd-set-title() {
   dir=$1
   cd $dir
   set-title
 
   write-repo-history "$dir"
-
-  if [ -z "$TMUX" ]
-  then
-    tmux
-  fi
 }
 
 cd-repo() {

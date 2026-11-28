@@ -71,8 +71,9 @@
   default-branch = !zsh -c 'source ~/.zsh/git.zsh && git-default-branch'
 
   # gh
-  issue     = !gh issue
-  cob-issue = !gh issue develop -c
+  issue     = !git zsh issue
+  ise       = issue
+  isue      = issue
 
   # shortened format commands
   a      = add

@@ -158,3 +158,28 @@ alias plom="git plom"
 alias psof="git psof"
 alias cob="git cob"
 alias bad="git bad"
+
+issue-dev() {
+  number="$1"
+  if [ -z "$number" ]
+  then
+    echo "issue number is required"
+    return 1
+  fi
+  branch=$(git branch --show-current)
+  gh issue develop $number --name "$branch"
+}
+
+issue() {
+  case "$1" in
+    "dev")
+      issue-dev "$@"
+      return
+      ;;
+  esac
+
+  gh issue $@
+}
+
+alias isue="issue"
+alias ise="issue"

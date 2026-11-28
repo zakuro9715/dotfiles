@@ -1,4 +1,3 @@
-source "$HOME/.zsh/utils.zsh"
 reload() {
   source ~/.zshrc
   tmux source ~/.tmux.conf
@@ -42,14 +41,14 @@ use-long-prompt() {
   export SHORT_PROMPT=''
 }
 
-dus() {
+disk-usage() {
   if [ $# -eq 0 ]
   then
     set -- *
   fi
   du -sh "$@" | sort -h
 }
-alias print-size="dus"
+alias print-size="disk-usage"
 
 source "$HOME/.zsh/commands/repl.zsh"
 source "$HOME/.zsh/commands/repo.zsh"

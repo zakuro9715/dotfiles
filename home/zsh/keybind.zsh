@@ -5,19 +5,6 @@
 # ^[A  -> Alt+Shift+a
 # ^[^A -> Ctrl+Alt+Shift+a
 
-# move by:
-#    i
-#   jkl
-bindkey -r "^[i"
-bindkey -s "^[i" "^[[A"
-bindkey -r "^[k"
-bindkey -s "^[k" "^[[B"
-bindkey -r "^[l"
-bindkey -s "^[l" "^[[C"
-bindkey -r "^[j"
-bindkey -s "^[j" "^[[D"
-
-
 # Ctrl + Left
 bindkey "^[[1;5D" beginning-of-line
 bindkey -r "^[^j"

@@ -79,6 +79,7 @@
   a      = add
   ad     = add .
   ap     = add -p
+  adp    = add -p
   ba     = branch
   bad    = branch -D
   bam    = branch -m

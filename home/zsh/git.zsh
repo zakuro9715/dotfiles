@@ -94,8 +94,10 @@ git-wt-dir() {
   echo "$(git root)/.worktrees/$1"
 }
 
-git-wt-exists() {
-  git worktree list | grep -Fq "$1"
+git-wt-search() {
+  git worktree list --porcelain \
+    | awk '/^worktree / {sub(".*/", ""); print}' \
+    | fzf -0 -1 -q "$1"
 }
 
 git-wt-add() {
@@ -115,10 +117,21 @@ git-wt-delete() {
 }
 
 gitr() {
-  branch="$1"
-  dir="$(git-wt-dir $1)"
-  git-wt-exists "$branch" || git-wt-add "$branch"
+  input="$1"
+  if branch="$(git-wt-search "$input")"
+  then
+    cd "$(git-wt-dir $branch)"
+    return
+  fi
+  branch="$input"
+  vared -p "Create Worktree: " branch
+  git-wt-add "$branch"
   cd "$dir"
+}
+
+gitra() {
+  git-wt-add "$1"
+  cd "$(git-wt-dir $1)"
 }
 
 gitrd() {
@@ -127,8 +140,18 @@ gitrd() {
   then
     branch="$(git branch --show-current)"
   fi
+  branch="$(git-wt-search "$branch")"
+  if [ -z "$branch" ]
+  then
+    echo "No worktree found for branch $branch"
+    return 1
+  fi
   cd "$(git-root)"
   git-wt-delete $branch
+}
+
+gitrl() {
+  git worktree list
 }
 
 alias plom="git plom"

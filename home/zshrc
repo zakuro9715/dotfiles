@@ -41,45 +41,6 @@ fi
 # Applications
 # ============
 
-# pyvenv
-PYVENV_DIRS=('.' 'venv')
-check-pyvenv() {
-  if [[ -n "$VIRTUAL_ENV" ]];
-  then
-    case "$(pwd)" in
-      $VIRTUAL_ENV* ) ;; # In venv
-      *             ) deactivate ;;
-    esac
-  else
-    for dir in ${PYVENV_DIRS[@]}
-    do
-      if [[ -r "$dir/bin/activate" ]]
-      then
-        source "$dir/bin/activate"
-        break
-      fi
-    done
-  fi
-}
-
-add-zsh-hook chpwd check-pyvenv
-
-# rbenv
-export RBENV_ROOT="$GHQ_ROOT/github.com/rbenv/rbenv"
-if [[ -d "$RBENV_ROOT" ]]
-then
-  export PATH="$RBENV_ROOT/bin:$PATH"
-  eval "$(rbenv init -)"
-fi
-
-# pyenv
-export PYENV_ROOT="$GHQ_ROOT/github.com/pyenv/pyenv"
-if [[ -d "$PYENV_ROOT" ]]
-then
-  export PATH="$PYENV_ROOT/bin:$PATH"
-  eval "$(pyenv init -)"
-fi
-
 # direnv
 if check-command direnv
 then
@@ -98,18 +59,3 @@ do_enter() {
 }
 zle -N do_enter
 bindkey '^m' do_enter
-
-# gcloud sdk
-export GCLOUD_SDK_ROOT="$HOME/google-cloud-sdk"
-if [[ -d "$GCLOUD_SDK_ROOT" ]]
-then
-  source "$GCLOUD_SDK_ROOT/path.zsh.inc"
-  source "$GCLOUD_SDK_ROOT/completion.zsh.inc"
-fi
-
-# appengine
-export GO_APPENGINE_ROOT="$HOME/go_appengine"
-if [[ -d "$GO_APPENGINE_ROOT" ]]
-then
-  export PATH="$GO_APPENGINE_ROOT:$PATH"
-fi

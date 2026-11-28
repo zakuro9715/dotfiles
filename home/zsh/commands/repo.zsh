@@ -19,10 +19,6 @@ dotfiles() {
 }
 
 
-list-win-repo() {
-  find /mnt/e/src -name .git | sed 's#/.git$##'
-}
-
 list-repo() {
   # ghq list
   # | prepend number to sort
@@ -44,10 +40,7 @@ find-repo() {
     echo "$repo"
     return 0
   fi
-
-  echo "Not found on Linux" >&2
-  echo "Searching on windows. Wait a minute." >&2
-  list-win-repo | fzf -0 -1 -q "'$target"
+  echo "Not found" >&2
 }
 
 write-repo-history() {

@@ -127,6 +127,10 @@ gitr() {
   vared -p "Create Worktree: " branch
   git-wt-add "$branch"
   cd "$dir"
+  if [ -z "$TMUX" ]
+  then
+    tmux
+  fi
 }
 
 gitra() {
@@ -146,6 +150,12 @@ gitrd() {
     echo "No worktree found for branch $branch"
     return 1
   fi
+
+  if [ -n "$TMUX" ]
+  then
+    tmux kill-session
+  fi
+
   cd "$(git-root)"
   git-wt-delete $branch
 }

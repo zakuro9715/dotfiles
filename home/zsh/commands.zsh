@@ -42,49 +42,6 @@ use-long-prompt() {
   export SHORT_PROMPT=''
 }
 
-_shellcheck() {
-  if type shellcheck > /dev/null
-  then
-    $bin $@
-  else
-    echo 'shellcheck not found' >&2
-  fi
-}
-
-shellcheck-sh() {
-  _shellcheck -s sh $@
-}
-
-shellcheck-bash() {
-  _shellcheck -s bash $@
-}
-
-serve() {
-  if is_rails
-  then
-    bundle exec rails s
-  elif is_django
-  then
-    python manage.py runserver
-  elif is_node
-  then
-    npm run serve
-  fi
-
-  echo "Failed to server detection"
-}
-
-open-localhost() {
-  port=$([[ -n "$1" ]] && echo "$1" || echo '8000')
-  open "http://localhost:$port"
-}
-
-alias openlh="open-localhost"
-
-cd-n() {
-  SHELL_INIT="cd $@" $SHELL
-}
-
 dus() {
   if [ $# -eq 0 ]
   then
@@ -93,15 +50,6 @@ dus() {
   du -sh "$@" | sort -h
 }
 alias print-size="dus"
-
-v-wrapper() {
-  if truthy "$VMASTER"
-  then
-    $VREPO/vmaster "$@"
-  else
-    $VREPO/v "$@"
-  fi
-}
 
 source "$HOME/.zsh/commands/repl.zsh"
 source "$HOME/.zsh/commands/repo.zsh"

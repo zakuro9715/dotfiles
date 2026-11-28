@@ -67,7 +67,7 @@ cd-repo() {
     echo "Repository $repo not found" >&2
     return 1
   fi
-  cd-set-title-tmux "$dir"
+  cd-set-title "$dir"
 }
 
 
@@ -75,7 +75,7 @@ get-cd-repo() {
   repo="$1"
   ghq get -u -p $repo
   dir=$(find-repo $repo)
-  cd-set-title-tmux "$dir"
+  cd-set-title "$dir"
 }
 
 create-cd-repo() {
@@ -83,7 +83,7 @@ create-cd-repo() {
   dir="$GHQ_ROOT/github.com/zakuro9715"
   cd $dir
   gh repo create $repo -y
-  cd-set-title-tmux "$repo"
+  cd-set-title "$repo"
 }
 
 repo() {

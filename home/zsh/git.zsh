@@ -171,8 +171,14 @@ issue-dev() {
 }
 
 issue() {
+  if [[ "$1" =~ ^[0-9]+$ ]]
+  then
+    issue-dev "$1"
+    return
+  fi
   case "$1" in
     "dev")
+      shift
       issue-dev "$@"
       return
       ;;

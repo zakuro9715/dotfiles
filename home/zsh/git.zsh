@@ -23,7 +23,9 @@ git-pretty-log() {
 }
 
 git-root() {
-  dirname "$(git rev-parse  --git-common-dir)"
+  local common_dir
+  common_dir=$(git rev-parse --path-format=absolute --git-common-dir) || return
+  dirname "$common_dir"
 }
 
 git-clear() {
@@ -90,80 +92,6 @@ git-default-branch() {
   echo 'main'
 }
 
-git-wt-dir() {
-  echo "$(git root)/.worktrees/$1"
-}
-
-git-wt-search() {
-  git worktree list --porcelain \
-    | awk '/^worktree / {sub(".*/", ""); print}' \
-    | fzf -0 -1 -q "$1"
-}
-
-git-wt-add() {
-  branch="$1"
-  dir="$(git-wt-dir $branch)"
-  git worktree add "$dir"
-}
-
-git-wt-delete() {
-  branch="$1"
-  if [ -z "$branch" ]
-  then
-    branch="$(git branch --show-current)"
-  fi
-  git worktree remove "$branch" || return 1
-  git branch -D "$branch" || return 1
-}
-
-gitr() {
-  input="$1"
-  if branch="$(git-wt-search "$input")"
-  then
-    cd "$(git-wt-dir $branch)"
-    return
-  fi
-  branch="$input"
-  vared -p "Create Worktree: " branch
-  git-wt-add "$branch"
-  cd "$dir"
-  if [ -z "$TMUX" ]
-  then
-    tmux
-  fi
-}
-
-gitra() {
-  git-wt-add "$1"
-  cd "$(git-wt-dir $1)"
-}
-
-gitrd() {
-  branch="$1"
-  if [ -z "$branch" ]
-  then
-    branch="$(git branch --show-current)"
-  fi
-  branch="$(git-wt-search "$branch")"
-  if [ -z "$branch" ]
-  then
-    echo "No worktree found for branch $branch"
-    return 1
-  fi
-
-  if [ -n "$TMUX" ]
-  then
-    tmux kill-session
-  fi
-
-  cd "$(git-root)"
-  git-wt-delete $branch
-}
-
-gitrl() {
-  git worktree list
-}
-
 alias plom="git plom"
 alias psof="git psof"
 alias cob="git cob"
@@ -199,3 +127,5 @@ issue() {
 
 alias isue="issue"
 alias ise="issue"
+
+source "$HOME/.zsh/git/worktree.zsh"

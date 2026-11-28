@@ -130,3 +130,8 @@ gitrd() {
   cd "$(git-root)"
   git-wt-delete $branch
 }
+
+alias plom="git plom"
+alias psof="git psof"
+alias cob="git cob"
+alias bad="git bad"

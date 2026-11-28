@@ -1,3 +1,6 @@
+REPO_HISTORY="$HOME/.repo_history"
+REPO_HISTORY_NUM=30
+
 zakuro() {
   cd $ZAKURO
 }
@@ -47,10 +50,21 @@ find-repo() {
   list-win-repo | fzf -0 -1 -q "'$target"
 }
 
+write-repo-history() {
+  local repo="$1"
+  echo "$repo" >> "$REPO_HISTORY"
+  cat "$REPO_HISTORY" | tail -n "$REPO_HISTORY_NUM" | uniq > "$REPO_HISTORY.tmp"
+  mv "$REPO_HISTORY.tmp" "$REPO_HISTORY"
+  sed -i '/^$/d' "$REPO_HISTORY"
+}
+
 cd-set-title-tmux() {
   dir=$1
   cd $dir
   set-title
+
+  write-repo-history "$dir"
+
   if [ -z "$TMUX" ]
   then
     tmux
@@ -94,12 +108,20 @@ repo() {
     "create")
       mode="create"
       shift ;;
+    "clear")
+      mode="clear";;
   esac
 
   if [[ -z "$1" ]];
   then
-    echo "Usage: repo [get|cd] NAME" >&2
-    return 1
+    if repo="$(cat "$REPO_HISTORY" | fzf -0)"
+    then
+      cd-repo "$repo"
+      return 0
+    else
+      echo "Usage: repo [get|cd] NAME" >&2
+      return 1
+    fi
   fi
 
 
@@ -107,5 +129,6 @@ repo() {
     "cd"     ) cd-repo "$1" ;;
     "get"    ) get-cd-repo "$1" ;;
     "create" ) create-cd-repo "$1" ;;
+    "clear"  ) echo "" > "$REPO_HISTORY" ;;
   esac
 }

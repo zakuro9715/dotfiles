@@ -8,28 +8,12 @@
             "id": "User.toggleFocusMode"
         },
         {
-            "command":
-            {
-                "action": "splitPane",
-                "split": "auto",
-                "splitMode": "duplicate"
-            },
-            "id": "User.splitPane.A6751878"
-        },
-        {
             "command": "find",
             "id": "User.find"
         },
         {
             "command": "paste",
             "id": "User.paste"
-        },
-        {
-            "command":
-            {
-                "action": "prevTab"
-            },
-            "id": "User.prevTab.0"
         },
         {
             "command":
@@ -42,9 +26,9 @@
         {
             "command":
             {
-                "action": "nextTab"
+                "action": "copy"
             },
-            "id": "User.nextTab.0"
+            "id": "User.copy.224984B4"
         }
     ],
     "copyFormatting": "none",
@@ -57,20 +41,24 @@
             "keys": "ctrl+shift+f"
         },
         {
-            "id": "User.toggleFocusMode",
-            "keys": "ctrl+f"
+            "id": "Terminal.MoveFocusRight",
+            "keys": "alt+right"
         },
         {
-            "id": "User.nextTab.0",
-            "keys": "alt+right"
+            "id": "User.toggleFocusMode",
+            "keys": "ctrl+f"
         },
         {
             "id": "User.splitPane.A6751878",
             "keys": "alt+shift+d"
         },
         {
-            "id": "User.prevTab.0",
+            "id": "Terminal.MoveFocusLeft",
             "keys": "alt+left"
+        },
+        {
+            "id": null,
+            "keys": "ctrl+shift+d"
         },
         {
             "id": "User.copy.644BA8F2",
@@ -87,6 +75,38 @@
         {
             "id": null,
             "keys": "shift+space"
+        },
+        {
+            "id": null,
+            "keys": "alt+shift+minus"
+        },
+        {
+            "id": null,
+            "keys": "alt+shift+plus"
+        },
+        {
+            "id": null,
+            "keys": "win+sc(41)"
+        },
+        {
+            "id": "Terminal.ResizePaneUp",
+            "keys": "alt+shift+up"
+        },
+        {
+            "id": "Terminal.SplitPaneDown",
+            "keys": "ctrl+alt+down"
+        },
+        {
+            "id": "Terminal.SplitPaneLeft",
+            "keys": "ctrl+alt+left"
+        },
+        {
+            "id": "Terminal.SplitPaneRight",
+            "keys": "ctrl+alt+right"
+        },
+        {
+            "id": "Terminal.SplitPaneUp",
+            "keys": "ctrl+alt+up"
         }
     ],
     "launchMode": "default",

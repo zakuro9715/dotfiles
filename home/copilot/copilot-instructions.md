@@ -1,1 +1,1 @@
-日本語で表示する
+/home/zakuro/.AGENTS.md

@@ -16,6 +16,7 @@ export GOPATH="$HOME"
 export GHQ_ROOT="$HOME/src"
 export GITHUB="$GHQ_ROOT/github.com"
 export ZAKURO="$GITHUB/zakuro9715"
+export DOTFILES="$ZAKURO/dotfiles"
 export GITHUB_USER="zakuro9715"
 export GO111MODULE=on
 export VFLAGS='-cc clang'

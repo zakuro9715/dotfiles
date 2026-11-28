@@ -52,3 +52,11 @@ alias print-size="disk-usage"
 
 source "$HOME/.zsh/commands/repl.zsh"
 source "$HOME/.zsh/commands/repo.zsh"
+
+deploy() {
+  cp "$DOTFILES/project/$1" ./
+}
+
+deploy-codex() {
+  deploy .codex
+}

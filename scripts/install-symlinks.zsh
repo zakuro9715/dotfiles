@@ -29,6 +29,7 @@ create-symlink() {
 create-symlinks-in-dir() {
   local dir=$1
   local prefix=$2
+  local issudo=$3
 
   if [[ ! -d $dir ]]
   then
@@ -41,16 +42,17 @@ create-symlinks-in-dir() {
     local target="$(cd $(dirname $f) && pwd)/$(basename $f)"
     if [[ -f "$target/.partial" ]]
     then
-      create-symlinks-in-dir "$target" "$link/"
+      create-symlinks-in-dir "$target" "$link/" "$issudo"
       continue
     fi
 
-    create-symlink $target $link
+    create-symlink $target $link "$issudo"
   done
 }
 
 create-symlinks-in-dir "$basedir/home" "$HOME/."
 create-symlinks-in-dir "$basedir/config" "$HOME/.config/"
+create-symlinks-in-dir "$basedir/etc" "/etc/" "sudo"
 
 create-symlink "$(pwd)/home-scripts" "$HOME/scripts"
 

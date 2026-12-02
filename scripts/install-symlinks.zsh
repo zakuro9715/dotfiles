@@ -30,6 +30,11 @@ create-symlinks-in-dir() {
   local dir=$1
   local prefix=$2
 
+  if [[ ! -d $dir ]]
+  then
+    mkdir -p "$dir"
+  fi
+
   for f in $dir/*
   do
     local link="$prefix${f##*/}"
@@ -45,8 +50,6 @@ create-symlinks-in-dir() {
 }
 
 create-symlinks-in-dir "$basedir/home" "$HOME/."
-
-mkdir -p $HOME/.config
 create-symlinks-in-dir "$basedir/config" "$HOME/.config/"
 
 create-symlink "$(pwd)/home-scripts" "$HOME/scripts"

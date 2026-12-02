@@ -1,3 +1,5 @@
+source "$ZSH_HOME/git/worktree.zsh"
+
 REPO_HISTORY="$HOME/.repo_history"
 REPO_HISTORY_NUM=30
 
@@ -61,6 +63,7 @@ cd-set-title() {
 
 cd-repo() {
   repo=$1
+  worktree=$2
   dir=$(find-repo $repo)
   if [[ "$dir" == "" ]]
   then
@@ -68,6 +71,10 @@ cd-repo() {
     return 1
   fi
   cd-set-title "$dir"
+  if [[ -n "$worktree" ]]
+  then
+    gitr "$worktree"
+  fi
 }
 
 
@@ -86,37 +93,51 @@ create-cd-repo() {
   cd-set-title "$repo"
 }
 
+
+repo-help() {
+  echo "Usage: repo [command] [args...]"
+  echo "repo                       select from history"
+  echo "repo cd <repo> [worktree]  cd to repository"
+  echo "repo get <repo>            Clone repotisory"
+  echo "repo create <repo>         Create a new repository"
+  echo "repo clear                 Clear the repository history"
+}
+
 repo() {
-  mode="cd"
+  local commands=""
+  local repo=""
+
+  if [[ "$1" == "-h" || "$1" == "--help" ]];
+  then
+    repo-help
+    return 0
+  fi
+
   case "$1" in
-    "cd"  ) shift ;;
-    "get" )
-      mode="get"
-      shift ;;
-    "create")
-      mode="create"
-      shift ;;
-    "clear")
-      mode="clear";;
+    cd|get|create|clear) command="$1"; shift ;;
+    *) command="cd" ;;
   esac
 
-  if [[ -z "$1" ]];
+  if [[ -n "$command" ]];
+  then
+    case "$command" in
+      "cd"     ) cd-repo "$@";;
+      "get"    ) get-cd-repo "$@" ;;
+      "create" ) create-cd-repo "$@" ;;
+      "clear"  ) echo "" > "$REPO_HISTORY" ;;
+    esac
+    return 0
+  fi
+
+  if [[ -z "$repo" ]];
   then
     if repo="$(cat "$REPO_HISTORY" | fzf -0)"
     then
-      cd-repo "$repo"
+      cd-repo "$repo" "$2"
       return 0
     else
-      echo "Usage: repo [get|cd] NAME" >&2
+      repo-help
       return 1
     fi
   fi
-
-
-  case "$mode" in
-    "cd"     ) cd-repo "$1" ;;
-    "get"    ) get-cd-repo "$1" ;;
-    "create" ) create-cd-repo "$1" ;;
-    "clear"  ) echo "" > "$REPO_HISTORY" ;;
-  esac
 }

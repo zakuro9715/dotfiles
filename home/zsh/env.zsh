@@ -12,6 +12,7 @@ export LANG=ja_JP.UTF-8
 export LC_ALL=ja_JP.UTF-8
 export EDITOR=vim
 export SHELL="$(which zsh)"
+export ZSH_HOME="$HOME/.zsh"
 export GOPATH="$HOME"
 export GHQ_ROOT="$HOME/src"
 export GITHUB="$GHQ_ROOT/github.com"

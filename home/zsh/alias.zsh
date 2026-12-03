@@ -37,6 +37,7 @@ alias h="z"
 alias vv="z --config=$(find-repo v-zconfig)/z.yaml"
 alias t="z test"
 alias m="tmux"
+alias mk="tmux kill-session"
 
 alias t:ja="trans -b :ja"
 alias t:en="trans -b :en"

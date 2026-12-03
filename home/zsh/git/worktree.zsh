@@ -180,3 +180,34 @@ gitrd() {
 gitrl() {
   git worktree list
 }
+
+gitrm() {
+  local src_branch src_path dest_branch dest_path root
+  root="$(git-root)"
+  case $# in
+    1)
+      src_branch="$(git current-branch)"
+      src_path="$(git rev-parse --show-toplevel)"
+      dest_branch="$1"
+      ;;
+    2)
+      src_branch="$1"
+      src_path="$(git-wt-dir "$1")"
+      dest_branch="$2"
+      ;;
+    *)
+      print -u2 -r - "Usage: gitrm <branch> [<new-branch>]" >&2
+      return 1
+      ;;
+  esac
+  if [[ "$src" == "$root" ]]
+  then
+    print -u2 -r -- "The main worktree cannot be moved"
+    return 1
+  fi
+  dest_path="$(git-wt-dir "$dest_branch")"
+
+  git worktree move "$src_path" "$dest_path" || return 1
+  git branch -m "$src_branch" "$dest_branch" || return 1
+  cd "$dest_path"
+}

@@ -113,24 +113,9 @@ repo() {
     return 0
   fi
 
-  case "$1" in
-    cd|get|create|clear) command="$1"; shift ;;
-    *) command="cd" ;;
-  esac
-
-  if [[ -n "$command" ]];
+  if [[ -z "$1" ]];
   then
-    case "$command" in
-      "cd"     ) cd-repo "$@";;
-      "get"    ) get-cd-repo "$@" ;;
-      "create" ) create-cd-repo "$@" ;;
-      "clear"  ) echo "" > "$REPO_HISTORY" ;;
-    esac
-    return 0
-  fi
-
-  if [[ -z "$repo" ]];
-  then
+    echo "Select a repository from history"
     if repo="$(cat "$REPO_HISTORY" | fzf -0)"
     then
       cd-repo "$repo" "$2"
@@ -139,5 +124,21 @@ repo() {
       repo-help
       return 1
     fi
+  fi
+
+  case "$1" in
+    cd|get|create|clear) command="$1"; shift ;;
+    *) command="cd" ;;
+  esac
+
+  if [[ -n "$command" ]]
+  then
+    case "$command" in
+      "cd"     ) cd-repo "$@";;
+      "get"    ) get-cd-repo "$@" ;;
+      "create" ) create-cd-repo "$@" ;;
+      "clear"  ) echo "" > "$REPO_HISTORY" ;;
+    esac
+    return 0
   fi
 }

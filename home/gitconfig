@@ -69,6 +69,7 @@
   # !git zsh commmand
   zsh = !zsh -c 'source ~/.zsh/git.zsh && $@' git
   default-branch = !zsh -c 'source ~/.zsh/git.zsh && git-default-branch'
+  current-branch = rev-parse --abbrev-ref HEAD
 
   # gh
   issue     = !git zsh issue

@@ -61,3 +61,5 @@ alias sks="skills"
 alias cdx="codex"
 alias cop="copilot"
 alias cop-usage="gh api copilot_internal/user | jq .quota_snapshots.premium_interactions"
+
+alias zed="/mnt/c/Users/z/AppData/Local/Programs/Zed/Zed.exe"

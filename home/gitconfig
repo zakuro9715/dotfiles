@@ -120,6 +120,7 @@
   pdo    = push origin --delete
   plom   = !git zsh git pull origin "$(git default-branch)"
   plus   = !git zsh git pull upstream "$(git default-branch)"
+  ploc   = !git pull origin "$(git current-branch)"
   r      = reset
   rs     = reset --soft
   rs1    = reset --soft HEAD~

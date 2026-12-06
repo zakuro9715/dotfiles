@@ -56,3 +56,7 @@ cdx-usage() {
 cop-usage() {
   gh api copilot_internal/user | jq .quota_snapshots.premium_interactions
 }
+
+agy-usage() {
+  command agy usage --output-format text
+}

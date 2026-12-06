@@ -57,3 +57,13 @@ deploy() {
 deploy-codex() {
   deploy .codex
 }
+
+usage() {
+  case "$1" in
+    disk)         disk-usage ;;
+    cop|copilot)  cop-usage ;;
+    agy)          agy-usage ;;
+    cdx|codex)    cdx-usage ;;
+    *)            echo "Usage: usage <disk|cop|agy|cdx>" ;;
+  esac
+}

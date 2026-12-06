@@ -167,7 +167,7 @@ gitrd() {
 
   cd -- "$root" || return
   git worktree remove -- "$worktree_path" || return
-  if ! git branch -d -- "$branch"
+  if ! git branch -D -- "$branch"
   then
     print -u2 -r -- "Worktree removed. Branch kept: $branch"
     return 1

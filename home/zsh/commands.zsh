@@ -48,6 +48,7 @@ alias print-size="disk-usage"
 
 source "$HOME/.zsh/commands/repl.zsh"
 source "$HOME/.zsh/commands/repo.zsh"
+source "$HOME/.zsh/commands/agents.zsh"
 
 deploy() {
   cp "$DOTFILES/project/$1" ./

@@ -107,6 +107,17 @@ prompt_zakuro_precmd() {
   PROMPT="\
 ┏ %{%f%b%k%}$(prompt_zakuro_main)
 ┗━━⮞ "
+
+  local root worktree branch
+  if root="$(git-root 2> /dev/null)" && branch="$(git current-branch 2> /dev/null)"
+  then
+    set-title "$branch - ${root:t}"
+  elif [[ "$PWD" == "$HOME" ]]
+  then
+    set-title "~"
+  else
+    set-title
+  fi
 }
 
 prompt_zakuro_setup() {

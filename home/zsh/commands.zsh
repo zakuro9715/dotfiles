@@ -4,12 +4,8 @@ reload() {
 }
 
 set-title() {
-  title=$@
-  if [[ -z "$title" ]];
-  then
-    title="$(basename $(pwd))"
-  fi
-  echo -ne "\033]0;${title}\a"
+  local title="$*"
+  printf '\033]0;%s\a' "${title:-${PWD:t}}"
 }
 
 install-symlinks() {

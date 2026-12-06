@@ -4,6 +4,7 @@ if is_wsl
 then
   export PATH="$PATH:/mnt/c/Windows/System32:/mnt/c/Windows/System32/WindowsPowerShell/v1.0"
   export PATH="$PATH:/mnt/c/Program Files/Docker/Docker/resources/bin:/mnt/c/ProgramData/DockerDesktop/version-bin"
+  export PATH="$PATH:/mnt/c/Program Files/WSL/"
   alias code="'/mnt/c//Users/z/AppData/Local/Programs/Microsoft VS Code/bin/code'"
   export BROWSER="powershell.exe /c open"
 fi

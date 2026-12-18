@@ -96,6 +96,7 @@
   clear        = !git zsh git-clear
   clear-origin = !git zsh git-clear origin
   clear-all    = !git zsh git-clear origin
+  clear-wt     =  !git zsh git-wt-delete-all
   d      = dif
   dif    = !git zsh git-custom-diff
   dih    = !git zsh git-custom-diff HEAD
@@ -168,6 +169,7 @@
   tp     = worktree prune
   ta     = !git zsh git-wt-add
   td     = !git zsh git-wt-delete
+  tda    = !git zsh git-wt-delete-all
   tdir   = !git zsh git-wt-dir
 
 [push]

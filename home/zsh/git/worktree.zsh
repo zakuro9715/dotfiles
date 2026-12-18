@@ -61,8 +61,66 @@ git-wt-delete() {
   then
     branch="$(git branch --show-current)"
   fi
-  git worktree remove "$branch" || return 1
+  git worktree remove "$branch" -f || return 1
   git branch -D "$branch" || return 1
+}
+
+git-wt-delete-all() {
+  local listing field main_worktree main_branch default_branch branch_list branch
+  local worktree_path answer
+  local -a worktrees branches
+  listing=$(git worktree list --porcelain -z) || return
+  while IFS= read -r -d '' field
+  do
+    if [[ "$field" == 'worktree '* ]]
+    then
+      worktree_path=${field#worktree }
+      if [[ -z "$main_worktree" ]]
+      then
+        main_worktree="$worktree_path"
+      else
+        worktrees+=("$worktree_path")
+      fi
+    elif [[ "$field" == 'branch refs/heads/'* && ${#worktrees} -eq 0 ]]
+    then
+      main_branch=${field#branch refs/heads/}
+    fi
+  done <<< "$listing"
+  [[ -n "$main_worktree" ]] || return 1
+
+  default_branch=$(git-default-branch) || return
+  branch_list=$(git for-each-ref --format='%(refname:lstrip=2)' refs/heads/) || return
+  for branch in "${(@f)branch_list}"
+  do
+    [[ -n "$branch" && "$branch" != "$default_branch" && "$branch" != "$main_branch" ]] || continue
+    branches+=("$branch")
+  done
+
+  if (( ! ${#worktrees} && ! ${#branches} ))
+  then
+    print -r -- "Nothing to do"
+    return 0
+  fi
+  for worktree_path in "${worktrees[@]}"
+  do
+    printf 'Remove worktree %q\n' "$worktree_path"
+  done
+  for branch in "${branches[@]}"
+  do
+    print -r -- "Delete local branch: $branch"
+  done
+  read -r 'answer?Delete these worktrees and local branches, including unmerged branches? (y/N): '
+  [[ "$answer" == y ]] || return 1
+
+  cd -- "$main_worktree" || return
+  for worktree_path in "${worktrees[@]}"
+  do
+    git worktree remove $@ -- "$worktree_path" || return
+  done
+  if (( ${#branches} ))
+  then
+    git branch -D -- "${branches[@]}"
+  fi
 }
 
 git-wt-open-session() {

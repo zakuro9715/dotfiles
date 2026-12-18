@@ -75,6 +75,7 @@ usage() {
     cop|copilot)  cop-usage ;;
     agy)          agy-usage ;;
     cdx|codex)    cdx-usage ;;
-    *)            echo "Usage: usage <disk|cop|agy|cdx>" ;;
+    agents|ai)       usage cop; usage agy; usage cdx;;
+    *)            echo "Usage: usage <disk|agents|cop|agy|cdx>" ;;
   esac
 }

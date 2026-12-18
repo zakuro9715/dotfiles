@@ -104,41 +104,22 @@ repo-help() {
 }
 
 repo() {
-  local commands=""
-  local repo=""
+  case "${1:-}" in
+    -h|--help) repo-help; return ;;
+    get) shift; get-cd-repo "$@"; return ;;
+    create) shift; create-cd-repo "$@"; return ;;
+    clear) echo "" > "$REPO_HISTORY"; return ;;
+    cd) shift ;;
+  esac
 
-  if [[ "$1" == "-h" || "$1" == "--help" ]];
-  then
-    repo-help
-    return 0
-  fi
-
-  if [[ -z "$1" ]];
-  then
+  local repo="$1"
+  if [[ -z "$repo" ]]; then
     echo "Select a repository from history"
-    if repo="$(cat "$REPO_HISTORY" | fzf -0)"
-    then
-      cd-repo "$repo" "$2"
-      return 0
-    else
+    if ! repo="$(fzf -0 < "$REPO_HISTORY")"; then
       repo-help
       return 1
     fi
   fi
 
-  case "$1" in
-    cd|get|create|clear) command="$1"; shift ;;
-    *) command="cd" ;;
-  esac
-
-  if [[ -n "$command" ]]
-  then
-    case "$command" in
-      "cd"     ) cd-repo "$@";;
-      "get"    ) get-cd-repo "$@" ;;
-      "create" ) create-cd-repo "$@" ;;
-      "clear"  ) echo "" > "$REPO_HISTORY" ;;
-    esac
-    return 0
-  fi
+  cd-repo "$repo" "$2"
 }

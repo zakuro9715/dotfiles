@@ -28,6 +28,16 @@ upcd() {
   cd "$(upfind "$1")"
 }
 
+cat-rm() {
+  cat "$@"
+  if [[ -t 1 ]]
+  then
+    # If stdout is a terminal, no delete
+    return
+  fi
+  rm "$@"
+}
+
 alias root='cd "$(git root)"'
 
 use-short-prompt() {

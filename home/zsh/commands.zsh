@@ -1,11 +1,12 @@
 reload() {
-  source ~/.zshrc
+ source ~/.zshrc
   tmux source ~/.tmux.conf
 }
 
 set-title() {
   local title="$*"
-  printf '\033]0;%s\a' "${title:-${PWD:t}}"
+  typeset -g DOTFILES_WINDOW_TITLE="${title:-${PWD:t}}"
+  printf '\033]0;%s\a' "$DOTFILES_WINDOW_TITLE"
 }
 
 install-symlinks() {

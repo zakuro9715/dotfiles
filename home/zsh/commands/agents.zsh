@@ -1,3 +1,91 @@
+_agent-title-run() {
+  local agent=$1 executable=$2
+  shift 2
+
+  if [[ ! -o interactive || ! -t 0 || ! -t 1 || $ZSH_SUBSHELL != 0 ]]; then
+    command "$executable" "$@"
+    return $?
+  fi
+
+  local -x DOTFILES_AGENT_TITLE_AGENT=$agent
+  local -x DOTFILES_AGENT_TITLE_BASE=${DOTFILES_WINDOW_TITLE:-${PWD:t}}
+  local -x DOTFILES_AGENT_TITLE_TTY=$TTY
+  local -x DOTFILES_AGENT_TITLE_TOKEN=$$-$RANDOM-$RANDOM
+  local updater="$HOME/.zsh/commands/agent-title.sh"
+  sh "$updater" start
+  {
+    command "$executable" "$@"
+  } always {
+    sh "$updater" finish
+  }
+}
+
+agy() {
+  _agent-title-run agy agy "$@"
+}
+
+codex() {
+  _agent-title-run cdx codex "$@"
+}
+
+copilot() {
+  _agent-title-run copilot copilot "$@"
+}
+
+agent-title-install-hooks() {
+  local updater='sh "$HOME/.zsh/commands/agent-title.sh"'
+  local agent file input temporary
+  local result=0
+
+  for agent in agy cdx copilot; do
+    case "$agent" in
+      agy) file="$HOME/.gemini/config/hooks.json" ;;
+      cdx) file="${CODEX_HOME:-$HOME/.codex}/hooks.json" ;;
+      copilot) file="${COPILOT_HOME:-$HOME/.copilot}/hooks/dotfiles-agent-title.json" ;;
+    esac
+    file=${file:A}
+    input=$file
+    [[ -e "$file" ]] || input=/dev/null
+
+    if ! command mkdir -p -- "${file:h}" ||
+      ! temporary=$(mktemp "${file:h}/.agent-title.XXXXXXXX"); then
+      result=1
+      continue
+    fi
+
+    if command jq -es --arg agent "$agent" --arg updater "$updater" '
+      def hook($state): {type: "command", command: ([$updater, $state, $agent] | join(" "))};
+      def append($entry): if index($entry) then . else . + [$entry] end;
+      if length == 0 then {}
+      elif length == 1 and (.[0] | type) == "object" then .[0]
+      else error("Expected one hook configuration object")
+      end
+      | if $agent == "agy" then
+          .["dotfiles-agent-title"] = {
+            PreInvocation: [hook("working")],
+            Stop: [hook("waiting")]
+          }
+        elif $agent == "cdx" then
+          .hooks.SessionStart |= ((. // []) | append({hooks: [hook("waiting")]}))
+          | .hooks.UserPromptSubmit |= ((. // []) | append({hooks: [hook("working")]}))
+          | .hooks.Stop |= ((. // []) | append({hooks: [hook("waiting")]}))
+          | .hooks.Interrupt |= ((. // []) | append({hooks: [hook("waiting")]}))
+        else
+          .version = 1
+          | .hooks.sessionStart |= ((. // []) | append(hook("waiting")))
+          | .hooks.userPromptSubmitted |= ((. // []) | append(hook("working")))
+          | .hooks.agentStop |= ((. // []) | append(hook("waiting")))
+        end
+    ' "$input" > "$temporary" && command mv -f -- "$temporary" "$file"; then
+      print -r -- "$file"
+    else
+      command rm -f -- "$temporary"
+      result=1
+    fi
+  done
+  return $result
+}
+
 cdx-usage() {
   local response server_pid
 

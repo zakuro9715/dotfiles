@@ -95,6 +95,8 @@
   conflics = cfc
   ci     = !gh workflow view ci
   dif    = !git zsh git-custom-diff
+  sdif   = diff --stat
+  sdis  = diff --stat --staged
   clear        = !git zsh git-clear
   clear-origin = !git zsh git-clear origin
   clear-all    = !git zsh git-clear origin

@@ -137,6 +137,9 @@ call dein#add('airblade/vim-gitgutter')
 set signcolumn=yes
 call dein#end()
 
+" alias
+call dein#add('konfekt/vim-alias')
+
 filetype plugin indent on
 
 if dein#check_install()

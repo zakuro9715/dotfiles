@@ -196,7 +196,12 @@ git-wt-close-session() {
 }
 
 gitrd() {
-  local root worktree_path branch="$1" session_id managed_worktree
+  local root worktree_path branch session_id managed_worktree
+  if (( $# )) && [[ "$1" != -* ]]
+  then
+    branch="$1"
+    shift
+  fi
   if [[ -n "$TMUX" ]]
   then
     session_id=$(tmux display-message -p -t "$TMUX_PANE" '#{session_id}') || return
@@ -224,7 +229,7 @@ gitrd() {
   fi
 
   cd -- "$root" || return
-  git worktree remove -- "$worktree_path" || return
+  git worktree remove "$@" -- "$worktree_path" || return
   if ! git branch -D -- "$branch"
   then
     print -u2 -r -- "Worktree removed. Branch kept: $branch"

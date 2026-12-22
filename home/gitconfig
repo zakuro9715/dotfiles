@@ -91,6 +91,8 @@
   co     = checkout
   cob    = checkout -b
   com    = !git zsh git checkout "$(git default-branch)"
+  cfc    = grep -n -E '^(<{7}|={7}|>{7}|\\|{7})'
+  conflics = cfc
   ci     = !gh workflow view ci
   dif    = !git zsh git-custom-diff
   clear        = !git zsh git-clear

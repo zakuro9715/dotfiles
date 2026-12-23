@@ -62,6 +62,7 @@ alias sks="skills"
 alias agy-low="agy --model='Gemini Helium (Low)'"
 alias agyl="agy-low"
 alias cdx="codex"
+alias cld="claude"
 alias cop="copilot"
 
 alias zed="/mnt/c/Users/z/AppData/Local/Programs/Zed/Zed.exe"

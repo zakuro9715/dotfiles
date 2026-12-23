@@ -59,6 +59,8 @@ alias skills="pnpx skillds"
 alias skd="skilld"
 alias sks="skills"
 
+alias agy-low="agy --model='Gemini Helium (Low)'"
+alias agyl="agy-low"
 alias cdx="codex"
 alias cop="copilot"
 

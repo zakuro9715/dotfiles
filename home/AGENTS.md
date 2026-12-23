@@ -1,3 +1,5 @@
 - 日本語で表示する
 - ドキュメントやコメントは英語で記述する
 - fix means fix conflicts
+- Don't add co-authors when you commit
+- Don't push

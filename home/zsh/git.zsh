@@ -2,10 +2,6 @@ git-install-hooks() {
   ln -sf ~/.git_hooks/* "$(git root)/.git/hooks/"
 }
 
-git-custom-diff() {
-  git diff "$@" -- ':!package-lock.json' ':!**/package-lock.json'
-}
-
 red='%C(204)'
 green='%C(78)'
 blue='%C(75)'

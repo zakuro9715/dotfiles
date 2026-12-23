@@ -94,7 +94,7 @@
   cfc    = grep -n -E '^(<{7}|={7}|>{7}|\\|{7})'
   conflics = cfc
   ci     = !gh workflow view ci
-  dif    = !git zsh git-custom-diff
+  dif    = diff
   sdim   = diff --stat main
   sdif   = diff --stat
   sdis   = diff --stat --staged
@@ -103,11 +103,11 @@
   clear-all    = !git zsh git-clear origin
   clear-wt     =  !git zsh git-wt-delete-all
   d      = dif
-  dif    = !git zsh git-custom-diff
-  dih    = !git zsh git-custom-diff HEAD
-  dis    = !git zsh git-custom-diff --staged
-  dib    = !git zsh git-custom-diff HEAD~
-  dim    = !git zsh git-custom-diff main
+  dif    = diff
+  dih    = diff HEAD
+  dis    = diff --staged
+  dib    = diff HEAD~
+  dim    = diff main
   exists = rev-parse --verify -q
   install-hooks = !git zsh git-install-hooks
   l      = !git zsh git-pretty-log

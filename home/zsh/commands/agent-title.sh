@@ -32,7 +32,7 @@ if [ -n "${TMUX:-}" ] && [ -n "${TMUX_PANE:-}" ]; then
       fi
       tmux if-shell -Ft "$TMUX_PANE" "$token_matches" "$update"
       ;;
-  esac >/dev/null 2>&1
+  esac >/dev/null 2>&1 && exit 0
 fi
 
 if [ -c "${DOTFILES_AGENT_TITLE_TTY:-}" ]; then

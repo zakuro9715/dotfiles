@@ -6,6 +6,10 @@ reload() {
 set-title() {
   local title="$*"
   typeset -g DOTFILES_WINDOW_TITLE="${title:-${PWD:t}}"
+  if [[ -n $TMUX && -n $TMUX_PANE ]] &&
+    tmux set-option -p -t "$TMUX_PANE" @dotfiles_shell_title "$DOTFILES_WINDOW_TITLE" 2>/dev/null; then
+    return 0
+  fi
   printf '\033]0;%s\a' "$DOTFILES_WINDOW_TITLE"
 }
 

@@ -107,6 +107,7 @@
   dih    = !git zsh git-custom-diff HEAD
   dis    = !git zsh git-custom-diff --staged
   dib    = !git zsh git-custom-diff HEAD~
+  dim    = !git zsh git-custom-diff main
   exists = rev-parse --verify -q
   install-hooks = !git zsh git-install-hooks
   l      = !git zsh git-pretty-log

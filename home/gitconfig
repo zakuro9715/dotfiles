@@ -97,7 +97,7 @@
   dif    = !git zsh git-custom-diff
   sdim   = diff --stat main
   sdif   = diff --stat
-  sdis  = diff --stat --staged
+  sdis   = diff --stat --staged
   clear        = !git zsh git-clear
   clear-origin = !git zsh git-clear origin
   clear-all    = !git zsh git-clear origin
